@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: #f8f7f4;
+  color: #16160f;
+}
+
+::selection {
+  background: #0b6b57;
+  color: #f8f7f4;
+}
+
+:focus-visible {
+  outline: 2px solid #0b6b57;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-page px-6 md:px-10;
+  }
+
+  .label {
+    @apply text-sm font-medium text-muted;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center rounded px-5 text-sm font-medium transition-colors duration-150 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-accent;
+  }
+
+  .btn-secondary {
+    @apply border border-ink/25 text-ink hover:border-ink;
+  }
+
+  /* Link with an underline that draws on hover */
+  .u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 0.25s ease;
+  }
+  .u:hover,
+  .u:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* One entrance on load for the hero */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.enter {
+  opacity: 0;
+  animation: enter 0.6s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Hero: each word of the headline rises in */
+.word {
+  display: inline-block;
+  opacity: 0;
+  animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(150ms + var(--w, 0) * 45ms);
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero scene: the illustrated room fills the stage; a shade keeps the copy readable and fades into the page colour */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  overflow: hidden;
+  background: #090909;
+}
+.scene img,
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+.scene canvas {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.scene canvas.ready {
+  opacity: 1;
+}
+/* Before the canvas is ready, the still picture is placed exactly like the canvas will place it. */
+@media (max-width: 700px) {
+  .scene img {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: calc(100% * 1600 / 780);
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+  }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 6/5) {
+  .scene img {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: calc(100% * 1600 / 1200);
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+  }
+}
+.hero-copy h1,
+.hero-copy p {
+  text-shadow: 0 1px 2px rgba(5, 9, 22, 0.55), 0 2px 18px rgba(5, 9, 22, 0.7);
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(5, 9, 22, 0.88) 0%, rgba(5, 9, 22, 0.74) 34%, rgba(5, 9, 22, 0) 68%),
+    linear-gradient(to bottom, rgba(5, 9, 22, 0.3) 0%, rgba(5, 9, 22, 0) 30%, rgba(5, 9, 22, 0) 78%, #090909 100%);
+}
+@media (max-width: 700px) {
+  .hero-shade {
+    background: linear-gradient(to bottom, #090909 0%, rgba(9, 9, 9, 0) 14%, rgba(9, 9, 9, 0) 82%, #090909 100%);
+  }
+}
+/* Chữ vàng nghiêng ở tiêu đề: một màu vàng đặc */
+.gold {
+  display: inline-block;
+  padding-right: 0.08em;
+  font-style: italic;
+  color: #e8b866;
+}
+
+/* Chữ vàng nghiêng trong câu (có thể xuống dòng) */
+.gold-inline {
+  font-style: italic;
+  color: #e8b866;
+}
+/* The default focus ring is green; on the dark footer it needs to be light. */
+.footer-dark :focus-visible {
+  outline-color: #f4d98e;
+}
+
+.btn-light {
+  background: #fff;
+  color: #16160f;
+}
+.btn-light:hover {
+  background: #f4d98e;
+}
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.btn-ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Opening curtain. Shown only while <html data-preload="1">; the hero waits behind it. */
+.preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+  background: #0b0b09;
+  color: #f8f7f4;
+}
+@media (min-width: 768px) {
+  .preloader {
+    padding: 2.5rem 2.5rem;
+  }
+}
+html[data-preload="1"] .preloader {
+  display: flex;
+}
+html[data-preload="1"] {
+  overflow: hidden;
+}
+html[data-preload="1"] .enter,
+html[data-preload="1"] .word {
+  animation-play-state: paused;
+}
+.preloader--out {
+  display: flex;
+  transform: translateY(-100%);
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.preloader-label {
+  font-size: 0.875rem;
+  color: rgba(248, 247, 244, 0.6);
+}
+.preloader-word {
+  align-self: center;
+  margin: auto 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  line-height: 1;
+  animation: word-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.preloader-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.preloader-count {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.preloader-bar {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #e8a644;
+  transform-origin: left;
+}
+
+/* Project rows lift on hover or keyboard focus */
+.lift {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-2px);
+  background-color: #fff;
+  border-color: transparent;
+  box-shadow: 0 16px 36px -20px rgba(22, 22, 15, 0.3);
+}
+.lift-title {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lift:hover .lift-title,
+.lift:focus-within .lift-title {
+  transform: translateX(4px);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: #16160f;
+  color: #f8f7f4;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .enter {
+    animation: none;
+    opacity: 1;
+  }
+  .word {
+    animation: none;
+    opacity: 1;
+  }
+  .preloader {
+    display: none !important;
+  }
+  .btn,
+  .u,
+  .lift,
+  .lift-title {
+    transition: none;
+  }
+  .lift:hover,
+  .lift:focus-within,
+  .lift:hover .lift-title,
+  .lift:focus-within .lift-title {
+    transform: none;
+  }
+}
+
+/* Case study: dark band with a glowing "reading" rail and demo windows. */
+.cs-dot {
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.cs-item.is-done .cs-dot {
+  background: #e8b866;
+  border-color: #e8b866;
+  box-shadow: 0 0 0 3px rgba(244, 217, 142, 0.16);
+}
+.cs-item.is-active .cs-dot {
+  background: #f4d98e;
+  border-color: #f4d98e;
+  box-shadow: 0 0 0 5px rgba(244, 217, 142, 0.26);
+}
+.cs-demo {
+  color-scheme: dark; /* native checkboxes render dark */
+}
+.cs-demo :focus-visible {
+  outline-color: #f4d98e;
+}
