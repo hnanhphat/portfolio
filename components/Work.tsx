@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { projectBase } from "@/data/content";
 import { useLang } from "./LangProvider";
@@ -27,7 +28,17 @@ export default function Work() {
                 <p className="mt-1 text-sm text-muted">{c.ui.status[p.status]}</p>
               </div>
               <div>
+                <Image
+                  src={p.image}
+                  alt={c.work.alts[p.id]}
+                  width={1280}
+                  height={800}
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  loading="lazy"
+                  className="mb-5 h-auto w-full rounded-md border border-rule"
+                />
                 <p className="leading-relaxed text-muted">{c.work.projects[p.id]}</p>
+                <p className="mt-3 text-sm leading-relaxed">{c.work.tries[p.id]}</p>
                 <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {p.stack.map((s) => (
                     <li key={s}>{s}</li>

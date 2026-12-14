@@ -17,10 +17,12 @@ export const profile = {
 export type StatusKey = "live" | "progress" | "client" | "personal";
 
 export type ProjectBase = {
-  id: "brandops" | "brandlens" | "tarot";
+  id: "brandops" | "brandlens" | "domora" | "tarot";
   title: string;
   status: StatusKey;
   stack: string[];
+  /** Ảnh chụp màn hình trong public/work/ */
+  image: string;
   demoUrl?: string;
   codeUrl?: string;
 };
@@ -32,7 +34,8 @@ export const projectBase: ProjectBase[] = [
     title: "BrandOps",
     status: "personal",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
-    demoUrl: "",
+    image: "/work/brandops.webp",
+    demoUrl: "https://brandops.vercel.app",
     codeUrl: "",
   },
   {
@@ -40,15 +43,26 @@ export const projectBase: ProjectBase[] = [
     title: "BrandLens",
     status: "personal",
     stack: ["Next.js", "React", "TypeScript", "TanStack Query", "TanStack Virtual", "Vitest"],
-    demoUrl: "",
+    image: "/work/brandlens.webp",
+    demoUrl: "https://brandlens.vercel.app",
+    codeUrl: "",
+  },
+  {
+    id: "domora",
+    title: "Domora",
+    status: "personal",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Server Actions"],
+    image: "/work/domora.webp",
+    demoUrl: "https://domora.vercel.app",
     codeUrl: "",
   },
   {
     id: "tarot",
-    title: "Tarot Reading App",
-    status: "progress",
-    stack: ["Next.js", "TypeScript"],
-    demoUrl: "",
+    title: "Lunisol",
+    status: "personal",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Vitest", "Playwright"],
+    image: "/work/lunisol.webp",
+    demoUrl: "https://lunisol.vercel.app",
     codeUrl: "",
   },
 ];
@@ -76,14 +90,14 @@ export type Content = {
     seeWork: string;
     facts: { value: string; label: string }[];
   };
-  work: { label: string; title: string; projects: Record<ProjectBase["id"], string> };
+  work: { label: string; title: string; projects: Record<ProjectBase["id"], string>; tries: Record<ProjectBase["id"], string>; alts: Record<ProjectBase["id"], string> };
   caseStudy: {
     label: string;
     title: string;
     blurb: string;
     sections: { heading: string; body: string }[];
   };
-  skills: { label: string; title: string; groups: { group: string; items: string[] }[] };
+  skills: { label: string; title: string; groups: { group: string; note: string; items: string[] }[] };
   about: { label: string; title: string; story: string[] };
   contact: {
     pauseSky: string;
@@ -167,8 +181,26 @@ const en: Content = {
         "An internal management system for a multi-brand team, built on my own with generated data. It has role-based access that is re-checked on every request, a Lead, Head and Finance approval chain for tickets, and CSV import and export that rejects a bad file as a whole instead of half-importing it.",
       brandlens:
         "An analytics dashboard over 500,000 generated sessions, built to stay responsive: filtering and sorting run on the server, the session table is virtualized, and every filter lives in the URL so a link reproduces the exact view.",
+      domora:
+        "A dashboard for managing WordPress sites on aaPanel and setting up redirects between domains. It is a demo on simulated data and does not connect to a real aaPanel. Access is split into admin, team leader and SEO, and the rules are checked in the interface and again inside the Server Actions. Bulk redirects start from a pasted list of domains: each line is matched, shown in a check table, and only then applied.",
       tarot:
-        "A web app for three-card tarot readings with Rider-Waite-Smith card images. Deliberately small in scope, so it ships finished.",
+        "A tarot web app, renamed from Daily Tarot. You choose a spread, pick cards from a fanned deck, and the server streams an interpretation from Gemini that answers your own question. A reading can be shared as an image or as a link that does not contain the question. The AI route is rate limited, and unit and end-to-end tests run in CI.",
+    },
+    tries: {
+      brandops:
+        "Try it: sign in as lan@ops.example (password demo1234), the Lead, and approve a pending expense ticket. Then sign in as vy@ops.example to see the same screens read-only.",
+      brandlens:
+        "Try it: filter by brand or channel, sort the session log by any column, then copy the address bar. The link reopens the same view.",
+      domora:
+        "Try it: use the user switcher in the sidebar to move between admin, leader and SEO, then paste a few domains into Operations to check a redirect.",
+      tarot:
+        "Try it: ask a question, pick your cards from the fanned deck and flip them.",
+    },
+    alts: {
+      brandops: "BrandOps expense tickets screen: each ticket moves from Lead to Head to Finance, with Approve and Reject buttons.",
+      brandlens: "BrandLens dashboard with filters, six KPIs, a daily sessions chart and a breakdown by channel.",
+      domora: "Domora Operations screen: a pasted list of domains is checked against the system before a bulk redirect.",
+      tarot: "Lunisol card picking screen: a fanned deck where the reader chooses three cards for their question.",
     },
   },
   caseStudy: {
@@ -201,14 +233,24 @@ const en: Content = {
     groups: [
       {
         group: "Frontend",
+        note: "Daily work on four internal systems, and in BrandOps, BrandLens, Domora and Lunisol.",
         items: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "MUI", "Redux", "Context API", "GSAP", "Responsive design"],
       },
       {
         group: "Data & integration",
+        note: "A shared permission model and approval workflow at work. In BrandOps, token refresh and permission checks on every request.",
         items: ["REST APIs (Axios)", "GraphQL", "Authentication & permissions", "Handsontable", "Data visualization"],
       },
-      { group: "Backend & CMS", items: ["Node.js", "WordPress (Flatsome, custom plugins)", "PHP", "cPanel APIs"] },
-      { group: "Tools", items: ["Git", "Figma", "Sketch", "Agile"] },
+      {
+        group: "Backend & CMS",
+        note: "Where I started: PHP and WordPress. Node.js in the API routes of my own projects.",
+        items: ["Node.js", "WordPress (Flatsome, custom plugins)", "PHP", "cPanel APIs"],
+      },
+      {
+        group: "Tools",
+        note: "Figma and Sketch for the UX/UI I own at work. Vitest and Playwright in my own projects.",
+        items: ["Git", "Figma", "Sketch", "Vitest", "Playwright", "Agile"],
+      },
     ],
   },
   about: {
@@ -302,8 +344,26 @@ const vi: Content = {
         "Hệ thống quản lý nội bộ cho đội ngũ nhiều thương hiệu, mình tự xây với dữ liệu giả lập. Quyền truy cập theo vai trò được kiểm tra lại ở mỗi request, ticket đi qua chuỗi phê duyệt Lead, Head rồi Finance, còn nhập/xuất CSV sẽ từ chối cả file nếu có lỗi thay vì nhập dở dang.",
       brandlens:
         "Dashboard phân tích 500.000 phiên truy cập giả lập, được xây để luôn mượt: lọc và sắp xếp chạy ở server, bảng phiên được virtualize, và mọi bộ lọc đều nằm trên URL, nên chỉ cần một đường link là mở lại đúng góc nhìn đó.",
+      domora:
+        "Dashboard quản lý site WordPress trên aaPanel và tạo redirect giữa các domain. Đây là bản demo chạy trên dữ liệu giả lập, không kết nối aaPanel thật. Quyền chia làm ba cấp là admin, leader và SEO, được kiểm tra ở cả giao diện lẫn Server Actions. Redirect hàng loạt bắt đầu từ một danh sách domain dán vào: mỗi dòng được đối chiếu, hiện ra bảng kiểm tra rồi mới thực hiện.",
       tarot:
-        "Web app trải bài Tarot ba lá với hình bài Rider-Waite-Smith. Mình chủ ý giữ phạm vi nhỏ để làm cho trọn vẹn.",
+        "Web app rút bài Tarot, trước đây tên Daily Tarot. Người dùng chọn kiểu trải bài, tự chọn lá từ bộ bài xoè, rồi server stream phần luận giải từ Gemini trả lời đúng câu hỏi của họ. Một lần trải bài chia sẻ được bằng ảnh hoặc bằng đường link không chứa câu hỏi. Route gọi AI có giới hạn lượt, còn test đơn vị và end-to-end chạy trong CI.",
+    },
+    tries: {
+      brandops:
+        "Thử: đăng nhập bằng lan@ops.example (mật khẩu demo1234), vai Lead, rồi duyệt một ticket chi phí đang chờ. Sau đó đăng nhập vy@ops.example để xem cùng các màn hình ở chế độ chỉ đọc.",
+      brandlens:
+        "Thử: lọc theo brand hoặc kênh, sắp xếp bảng phiên theo cột bất kỳ, rồi copy thanh địa chỉ. Đường link mở lại đúng góc nhìn đó.",
+      domora:
+        "Thử: dùng ô đổi người dùng ở sidebar để chuyển giữa admin, leader và SEO, rồi dán vài domain vào Operations để kiểm tra redirect.",
+      tarot:
+        "Thử: nhập một câu hỏi, chọn lá từ bộ bài xoè rồi lật bài.",
+    },
+    alts: {
+      brandops: "Màn hình ticket chi phí của BrandOps: mỗi ticket đi từ Lead qua Head đến Finance, có nút Duyệt và Từ chối.",
+      brandlens: "Dashboard BrandLens gồm bộ lọc, sáu chỉ số chính, biểu đồ phiên theo ngày và phân tích theo kênh.",
+      domora: "Màn hình Operations của Domora: danh sách domain dán vào được đối chiếu với hệ thống trước khi redirect hàng loạt.",
+      tarot: "Màn hình chọn bài của Lunisol: bộ bài xoè để người dùng chọn ba lá cho câu hỏi của mình.",
     },
   },
   caseStudy: {
@@ -336,14 +396,24 @@ const vi: Content = {
     groups: [
       {
         group: "Frontend",
+        note: "Làm hằng ngày trên bốn hệ thống nội bộ, và trong BrandOps, BrandLens, Domora, Lunisol.",
         items: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "MUI", "Redux", "Context API", "GSAP", "Thiết kế responsive"],
       },
       {
         group: "Dữ liệu & tích hợp",
+        note: "Một mô hình phân quyền và luồng phê duyệt dùng chung ở chỗ làm. Trong BrandOps có làm mới token và kiểm tra quyền ở mỗi request.",
         items: ["REST APIs (Axios)", "GraphQL", "Xác thực & phân quyền", "Handsontable", "Trực quan hoá dữ liệu"],
       },
-      { group: "Backend & CMS", items: ["Node.js", "WordPress (Flatsome, plugin tùy chỉnh)", "PHP", "cPanel APIs"] },
-      { group: "Công cụ", items: ["Git", "Figma", "Sketch", "Agile"] },
+      {
+        group: "Backend & CMS",
+        note: "Nơi mình bắt đầu: PHP và WordPress. Node.js trong các API route của dự án riêng.",
+        items: ["Node.js", "WordPress (Flatsome, plugin tùy chỉnh)", "PHP", "cPanel APIs"],
+      },
+      {
+        group: "Công cụ",
+        note: "Figma và Sketch cho phần UX/UI mình phụ trách ở chỗ làm. Vitest và Playwright trong dự án riêng.",
+        items: ["Git", "Figma", "Sketch", "Vitest", "Playwright", "Agile"],
+      },
     ],
   },
   about: {

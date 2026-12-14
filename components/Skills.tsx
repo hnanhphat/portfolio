@@ -14,6 +14,7 @@ export default function Skills() {
           {skills.groups.map((g) => (
             <div key={g.group}>
               <h3 className="text-sm font-semibold">{g.group}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{g.note}</p>
               <ul className="mt-3 space-y-1.5 text-muted">
                 {g.items.map((i) => (
                   <li key={i}>{i}</li>

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Phat Hoang | Frontend Developer",
     description:
       "React, Next.js and TypeScript for permission systems, data-heavy dashboards and approval workflows.",
