@@ -207,7 +207,7 @@ const en: Content = {
     label: "Case study",
     title: "One permission model for four internal systems",
     blurb:
-      "I'm the only frontend developer, and I also own the UX/UI, for four connected internal apps (SSO, MasterData, Report and CPD), used by around 50 people.",
+      "I work on the frontend and own the UX/UI of four connected internal apps (SSO, MasterData, Report and CPD), used by around 50 people.",
     sections: [
       {
         heading: "Problem",
@@ -370,7 +370,7 @@ const vi: Content = {
     label: "Nghiên cứu điển hình",
     title: "Một mô hình phân quyền cho bốn hệ thống nội bộ",
     blurb:
-      "Mình là frontend developer duy nhất, kiêm luôn UX/UI, của bốn ứng dụng nội bộ liên kết với nhau (SSO, MasterData, Report và CPD), khoảng 50 người dùng.",
+      "Mình làm frontend và phụ trách UX/UI cho bốn ứng dụng nội bộ liên kết với nhau (SSO, MasterData, Report và CPD), khoảng 50 người dùng.",
     sections: [
       {
         heading: "Vấn đề",
